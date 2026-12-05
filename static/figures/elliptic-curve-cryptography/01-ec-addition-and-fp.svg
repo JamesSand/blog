@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 400" width="890" height="400" role="img" aria-label="Elliptic curve geometric addition over R and discrete points over F17">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 14px; font-weight: 600; fill: #1e293b; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; font-size: 11.5px; fill: #64748b; }
+      .lbl { font-family: Georgia, "Times New Roman", serif; font-size: 13px; font-style: italic; font-weight: 600; }
+      .axis-lbl { font-family: Georgia, "Times New Roman", serif; font-size: 12px; font-style: italic; fill: #475569; }
+      .tick { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", monospace; font-size: 10px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="890" height="400" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="237" y="28" text-anchor="middle" class="title">1. 实数域上的几何“弦切法”加法</text>
+  <text x="237" y="45" text-anchor="middle" class="sub">y² = x³ − 2x + 2（实数平面 ℝ²）</text>
+
+  <rect x="55" y="55" width="365" height="290" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <line x1="55" y1="200.00" x2="420" y2="200.00" stroke="#94a3b8" stroke-width="1.1"/>
+  <line x1="222.29" y1="55" x2="222.29" y2="345" stroke="#94a3b8" stroke-width="1.1"/>
+  <text x="408" y="194.00" class="axis-lbl">x</text>
+  <text x="229.29" y="68" class="axis-lbl">y</text>
+
+  <path d="M 401.20,329.37 L 398.53,326.18 L 395.87,323.02 L 393.21,319.89 L 390.55,316.79 L 387.89,313.72 L 385.23,310.69 L 382.57,307.69 L 379.90,304.72 L 377.24,301.78 L 374.58,298.88 L 371.92,296.02 L 369.26,293.20 L 366.60,290.41 L 363.94,287.67 L 361.27,284.97 L 358.61,282.31 L 355.95,279.70 L 353.29,277.13 L 350.63,274.61 L 347.97,272.15 L 345.30,269.74 L 342.64,267.39 L 339.98,265.10 L 337.32,262.87 L 334.66,260.70 L 332.00,258.61 L 329.34,256.59 L 326.67,254.65 L 324.01,252.80 L 321.35,251.03 L 318.69,249.36 L 316.03,247.79 L 313.37,246.32 L 310.71,244.97 L 308.04,243.73 L 305.38,242.61 L 302.72,241.62 L 300.06,240.76 L 297.40,240.04 L 294.74,239.45 L 292.08,239.00 L 289.41,238.68 L 286.75,238.50 L 284.09,238.45 L 281.43,238.53 L 278.77,238.72 L 276.11,239.03 L 273.45,239.44 L 270.78,239.95 L 268.12,240.55 L 265.46,241.22 L 262.80,241.97 L 260.14,242.78 L 257.48,243.63 L 254.82,244.54 L 252.15,245.48 L 249.49,246.46 L 246.83,247.46 L 244.17,248.47 L 241.51,249.51 L 238.85,250.55 L 236.19,251.59 L 233.52,252.64 L 230.86,253.68 L 228.20,254.71 L 225.54,255.73 L 222.88,256.74 L 220.22,257.73 L 217.55,258.71 L 214.89,259.66 L 212.23,260.58 L 209.57,261.48 L 206.91,262.35 L 204.25,263.19 L 201.59,263.99 L 198.92,264.77 L 196.26,265.50 L 193.60,266.19 L 190.94,266.85 L 188.28,267.46 L 185.62,268.03 L 182.96,268.55 L 180.29,269.02 L 177.63,269.44 L 174.97,269.81 L 172.31,270.12 L 169.65,270.37 L 166.99,270.57 L 164.33,270.71 L 161.66,270.78 L 159.00,270.78 L 156.34,270.71 L 153.68,270.57 L 151.02,270.36 L 148.36,270.06 L 145.70,269.68 L 143.03,269.21 L 140.37,268.64 L 137.71,267.98 L 135.05,267.21 L 132.39,266.33 L 129.73,265.33 L 127.07,264.20 L 124.40,262.93 L 121.74,261.52 L 119.08,259.93 L 116.42,258.17 L 115.28,257.35 L 114.14,256.50 L 113.00,255.60 L 111.86,254.66 L 110.72,253.67 L 109.58,252.63 L 108.44,251.55 L 107.29,250.40 L 106.15,249.20 L 105.01,247.93 L 103.87,246.59 L 102.73,245.17 L 101.59,243.67 L 100.45,242.07 L 99.31,240.37 L 98.17,238.54 L 97.03,236.57 L 95.89,234.44 L 94.75,232.12 L 93.61,229.55 L 92.47,226.66 L 91.33,223.34 L 90.19,219.36 L 89.04,214.19 L 87.90,204.89 L 87.75,200.00 L 87.90,195.11 L 89.04,185.81 L 90.19,180.64 L 91.33,176.66 L 92.47,173.34 L 93.61,170.45 L 94.75,167.88 L 95.89,165.56 L 97.03,163.43 L 98.17,161.46 L 99.31,159.63 L 100.45,157.93 L 101.59,156.33 L 102.73,154.83 L 103.87,153.41 L 105.01,152.07 L 106.15,150.80 L 107.29,149.60 L 108.44,148.45 L 109.58,147.37 L 110.72,146.33 L 111.86,145.34 L 113.00,144.40 L 114.14,143.50 L 115.28,142.65 L 116.42,141.83 L 119.08,140.07 L 121.74,138.48 L 124.40,137.07 L 127.07,135.80 L 129.73,134.67 L 132.39,133.67 L 135.05,132.79 L 137.71,132.02 L 140.37,131.36 L 143.03,130.79 L 145.70,130.32 L 148.36,129.94 L 151.02,129.64 L 153.68,129.43 L 156.34,129.29 L 159.00,129.22 L 161.66,129.22 L 164.33,129.29 L 166.99,129.43 L 169.65,129.63 L 172.31,129.88 L 174.97,130.19 L 177.63,130.56 L 180.29,130.98 L 182.96,131.45 L 185.62,131.97 L 188.28,132.54 L 190.94,133.15 L 193.60,133.81 L 196.26,134.50 L 198.92,135.23 L 201.59,136.01 L 204.25,136.81 L 206.91,137.65 L 209.57,138.52 L 212.23,139.42 L 214.89,140.34 L 217.55,141.29 L 220.22,142.27 L 222.88,143.26 L 225.54,144.27 L 228.20,145.29 L 230.86,146.32 L 233.52,147.36 L 236.19,148.41 L 238.85,149.45 L 241.51,150.49 L 244.17,151.53 L 246.83,152.54 L 249.49,153.54 L 252.15,154.52 L 254.82,155.46 L 257.48,156.37 L 260.14,157.22 L 262.80,158.03 L 265.46,158.78 L 268.12,159.45 L 270.78,160.05 L 273.45,160.56 L 276.11,160.97 L 278.77,161.28 L 281.43,161.47 L 284.09,161.55 L 286.75,161.50 L 289.41,161.32 L 292.08,161.00 L 294.74,160.55 L 297.40,159.96 L 300.06,159.24 L 302.72,158.38 L 305.38,157.39 L 308.04,156.27 L 310.71,155.03 L 313.37,153.68 L 316.03,152.21 L 318.69,150.64 L 321.35,148.97 L 324.01,147.20 L 326.67,145.35 L 329.34,143.41 L 332.00,141.39 L 334.66,139.30 L 337.32,137.13 L 339.98,134.90 L 342.64,132.61 L 345.30,130.26 L 347.97,127.85 L 350.63,125.39 L 353.29,122.87 L 355.95,120.30 L 358.61,117.69 L 361.27,115.03 L 363.94,112.33 L 366.60,109.59 L 369.26,106.80 L 371.92,103.98 L 374.58,101.12 L 377.24,98.22 L 379.90,95.28 L 382.57,92.31 L 385.23,89.31 L 387.89,86.28 L 390.55,83.21 L 393.21,80.11 L 395.87,76.98 L 398.53,73.82 L 401.20,70.63" fill="none" stroke="#1d5fa7" stroke-width="2.4" stroke-linejoin="round"/>
+
+  <line x1="70.21" y1="258.52" x2="400.99" y2="82.36" stroke="#d97706" stroke-width="1.7"/>
+
+  <line x1="382.81" y1="92.05" x2="382.81" y2="307.95" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="308.81" y="214.00" class="sub" style="fill:#c0392b; font-size:10.5px;">关于 x 轴翻折</text>
+
+  <circle cx="100.62" cy="242.32" r="4.6" fill="#1e293b" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="84.62" y="258.32" class="lbl" fill="#1e293b">P</text>
+
+  <circle cx="260.31" cy="157.28" r="4.6" fill="#1e293b" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="248.31" y="147.28" class="lbl" fill="#1e293b">Q</text>
+
+  <circle cx="382.81" cy="92.05" r="4.4" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <text x="360.81" y="83.05" class="lbl" fill="#b45309">R′</text>
+
+  <circle cx="382.81" cy="307.95" r="5.2" fill="#c0392b" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="308.81" y="324.95" class="lbl" fill="#c0392b">R = P + Q</text>
+
+  <text x="237" y="374" text-anchor="middle" class="sub">过 P、Q 作直线交于第三点 R′，再对称翻折得 R</text>
+
+  <line x1="452" y1="24" x2="452" y2="380" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <text x="670" y="28" text-anchor="middle" class="title">2. 搬到有限域 𝔽₁₇ 后的离散点集</text>
+  <text x="670" y="45" text-anchor="middle" class="sub">y² ≡ x³ + 2x + 2 (mod 17)，共 18 个有限点 + 𝒪</text>
+
+  <rect x="495" y="55" width="350" height="290" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="510.91" y1="55" x2="510.91" y2="345" stroke="#e2e8f0" stroke-width="0.8"/>
+  <line x1="495" y1="331.82" x2="845" y2="331.82" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="510.91" y="359" text-anchor="middle" class="tick">0</text>
+  <text x="486" y="334.82" text-anchor="end" class="tick">0</text>
+  <line x1="590.45" y1="55" x2="590.45" y2="345" stroke="#e2e8f0" stroke-width="0.8"/>
+  <line x1="495" y1="265.91" x2="845" y2="265.91" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="590.45" y="359" text-anchor="middle" class="tick">4</text>
+  <text x="486" y="268.91" text-anchor="end" class="tick">4</text>
+  <line x1="670.00" y1="55" x2="670.00" y2="345" stroke="#e2e8f0" stroke-width="0.8"/>
+  <line x1="495" y1="200.00" x2="845" y2="200.00" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="670.00" y="359" text-anchor="middle" class="tick">8</text>
+  <text x="486" y="203.00" text-anchor="end" class="tick">8</text>
+  <line x1="749.55" y1="55" x2="749.55" y2="345" stroke="#e2e8f0" stroke-width="0.8"/>
+  <line x1="495" y1="134.09" x2="845" y2="134.09" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="749.55" y="359" text-anchor="middle" class="tick">12</text>
+  <text x="486" y="137.09" text-anchor="end" class="tick">12</text>
+  <line x1="829.09" y1="55" x2="829.09" y2="345" stroke="#e2e8f0" stroke-width="0.8"/>
+  <line x1="495" y1="68.18" x2="845" y2="68.18" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="829.09" y="359" text-anchor="middle" class="tick">16</text>
+  <text x="486" y="71.18" text-anchor="end" class="tick">16</text>
+  <line x1="495" y1="191.76" x2="845" y2="191.76" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="840" y="186.76" text-anchor="end" class="sub" style="font-size:10px;">对称轴 y = p/2 = 8.5</text>
+  <line x1="613.96" y1="309.35" x2="626.09" y2="289.24" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arrow)"/>
+  <line x1="636.17" y1="278.69" x2="702.98" y2="237.18" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arrow)"/>
+  <line x1="703.75" y1="236.52" x2="577.45" y2="311.27" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arrow)"/>
+  <line x1="573.61" y1="309.04" x2="686.41" y2="75.39" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arrow)"/>
+  <circle cx="510.91" cy="232.95" r="3.6" fill="#64748b" opacity="0.72"/>
+  <circle cx="510.91" cy="150.57" r="3.6" fill="#64748b" opacity="0.72"/>
+  <circle cx="570.57" cy="315.34" r="5" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="546.57" y="307.34" class="lbl" fill="#0f766e">4G</text>
+  <circle cx="570.57" cy="68.18" r="3.6" fill="#64748b" opacity="0.72"/>
+  <circle cx="610.34" cy="315.34" r="5" fill="#c0392b" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="620.34" y="307.34" class="lbl" fill="#c0392b">G</text>
+  <circle cx="610.34" cy="68.18" r="3.6" fill="#64748b" opacity="0.72"/>
+  <circle cx="630.23" cy="282.39" r="5" fill="#1d5fa7" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="640.23" y="274.39" class="lbl" fill="#1d5fa7">2G</text>
+  <circle cx="630.23" cy="101.14" r="3.6" fill="#64748b" opacity="0.72"/>
+  <circle cx="650.11" cy="232.95" r="3.6" fill="#64748b" opacity="0.72"/>
+  <circle cx="650.11" cy="150.57" r="3.6" fill="#64748b" opacity="0.72"/>
+  <circle cx="689.89" cy="315.34" r="3.6" fill="#64748b" opacity="0.72"/>
+  <circle cx="689.89" cy="68.18" r="5" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="699.89" y="72.18" class="lbl" fill="#0f766e">5G</text>
+  <circle cx="709.77" cy="232.95" r="5" fill="#1d5fa7" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="719.77" y="224.95" class="lbl" fill="#1d5fa7">3G</text>
+  <circle cx="709.77" cy="150.57" r="3.6" fill="#64748b" opacity="0.72"/>
+  <circle cx="769.43" cy="216.48" r="3.6" fill="#64748b" opacity="0.72"/>
+  <circle cx="769.43" cy="167.05" r="3.6" fill="#64748b" opacity="0.72"/>
+  <circle cx="829.09" cy="265.91" r="3.6" fill="#64748b" opacity="0.72"/>
+  <circle cx="829.09" cy="117.61" r="3.6" fill="#64748b" opacity="0.72"/>
+  <text x="670" y="378" text-anchor="middle" class="sub">连续曲线变成离散散点，沿 G → 2G → 3G … 剧烈跳跃</text>
+</svg>
