@@ -546,6 +546,45 @@
   font-size: inherit;
 }
 
+.blog-details {
+  margin: 1.25em 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.blog-details summary {
+  padding: 10px 14px;
+  cursor: pointer;
+  color: var(--accent-dark);
+  font-size: 0.94rem;
+  font-weight: 600;
+  list-style-position: inside;
+  user-select: none;
+}
+
+.blog-details summary:hover {
+  color: var(--accent);
+}
+
+.blog-details[open] summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.blog-details-body {
+  padding: 12px 16px 14px;
+  background: #fff;
+  border-radius: 0 0 8px 8px;
+}
+
+.blog-details-body > :first-child {
+  margin-top: 0;
+}
+
+.blog-details-body > :last-child {
+  margin-bottom: 0;
+}
+
 .blog-post-footer {
   margin-top: 36px;
   padding-top: 20px;

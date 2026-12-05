@@ -1,0 +1,6 @@
+<details class="blog-details">
+  <summary>{{ .Get 0 | default "展开补充说明" }}</summary>
+  <div class="blog-details-body">
+    {{ .Inner | .Page.RenderString (dict "display" "block") }}
+  </div>
+</details>
