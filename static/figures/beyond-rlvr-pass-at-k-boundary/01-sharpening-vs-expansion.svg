@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-label="Standard RLVR sharpening versus four pathways to expand reasoning boundaries beyond the base model">
+  <defs>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 14px; font-weight: 600; fill: #1e293b; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; font-size: 11px; fill: #64748b; }
+      .axis-lbl { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; font-size: 11px; fill: #475569; font-weight: 500; }
+      .tick { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", monospace; font-size: 10px; fill: #64748b; }
+      .tag { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; font-size: 11px; font-weight: 600; }
+      .card-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; font-size: 12px; font-weight: 600; fill: #1e293b; }
+      .card-desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; font-size: 10.6px; fill: #475569; }
+    </style>
+  </defs>
+
+  <!-- Outer card -->
+  <rect x="0" y="0" width="960" height="430" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Left panel: Standard RLVR sharpening vs Pass@k inversion -->
+  <text x="228" y="28" text-anchor="middle" class="title">1. 标准 RLVR 的困境：锐化与 Pass@k 倒挂</text>
+  <text x="228" y="46" text-anchor="middle" class="sub">压缩已知轨迹的方差（pass@1 飙升），却难触及底座支撑集之外</text>
+
+  <rect x="44" y="62" width="372" height="274" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Grid lines -->
+  <line x1="74" y1="92" x2="400" y2="92" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+  <line x1="74" y1="147" x2="400" y2="147" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+  <line x1="74" y1="202" x2="400" y2="202" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+  <line x1="74" y1="257" x2="400" y2="257" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+
+  <!-- Zero-reward ceiling band -->
+  <rect x="74" y="70" width="326" height="42" fill="#fef2f2" opacity="0.92"/>
+  <line x1="74" y1="112" x2="400" y2="112" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="237" y="88" text-anchor="middle" class="tag" fill="#b91c1c">底座支撑集之外（pass@k = 0，零奖励墙）</text>
+  <text x="237" y="103" text-anchor="middle" class="sub" style="fill:#991b1b; font-size:10px;">人类也难以示范的难题区域，标准 RLVR 几乎无正梯度</text>
+
+  <!-- Axes -->
+  <line x1="74" y1="306" x2="400" y2="306" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrow-gray)"/>
+  <line x1="74" y1="306" x2="74" y2="68" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrow-gray)"/>
+  <text x="237" y="330" text-anchor="middle" class="axis-lbl">采样次数 k（对数尺度：1 → 16 → 256 → 1024）</text>
+  <text x="60" y="196" text-anchor="middle" class="axis-lbl" transform="rotate(-90, 60, 196)">pass@k 覆盖率</text>
+
+  <!-- X ticks -->
+  <text x="90" y="319" text-anchor="middle" class="tick">1</text>
+  <text x="172" y="319" text-anchor="middle" class="tick">16</text>
+  <text x="274" y="319" text-anchor="middle" class="tick">256</text>
+  <text x="376" y="319" text-anchor="middle" class="tick">1024</text>
+
+  <!-- Base model curve -->
+  <path d="M 90,278 C 134,246 186,184 262,148 C 314,126 352,120 390,117" fill="none" stroke="#1d5fa7" stroke-width="2.4"/>
+  <circle cx="90" cy="278" r="4" fill="#1d5fa7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="390" cy="117" r="4" fill="#1d5fa7" stroke="#ffffff" stroke-width="1.4"/>
+
+  <!-- Standard RLVR curve -->
+  <path d="M 90,208 C 136,186 196,170 262,160 C 316,153 354,150 390,148" fill="none" stroke="#d97706" stroke-width="2.4"/>
+  <circle cx="90" cy="208" r="4" fill="#d97706" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="390" cy="148" r="4" fill="#d97706" stroke="#ffffff" stroke-width="1.4"/>
+
+  <!-- Boundary-expanding paradigm curve -->
+  <path d="M 90,198 C 144,166 212,128 282,106 C 328,92 360,84 390,79" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="6,3.5"/>
+  <circle cx="390" cy="79" r="4" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+
+  <!-- Crossover annotation -->
+  <circle cx="222" cy="166" r="4.5" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+  <line x1="222" y1="171" x2="222" y2="214" stroke="#c0392b" stroke-width="1.1" stroke-dasharray="3,2"/>
+  <rect x="146" y="215" width="152" height="22" rx="4" fill="#ffffff" stroke="#fecaca" stroke-width="1"/>
+  <text x="222" y="230" text-anchor="middle" class="sub" style="fill:#b91c1c; font-size:10.3px;">交叉点（Pass@k 倒挂）</text>
+
+  <!-- Pass@1 lift arrow -->
+  <line x1="90" y1="270" x2="90" y2="217" stroke="#d97706" stroke-width="1.4" marker-end="url(#arrow-gray)"/>
+  <text x="100" y="248" class="sub" style="fill:#b45309; font-size:10.2px;">pass@1 大涨</text>
+
+  <!-- Legend -->
+  <rect x="44" y="348" width="372" height="62" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="58" y1="367" x2="80" y2="367" stroke="#1d5fa7" stroke-width="2.4"/>
+  <text x="86" y="371" class="sub" style="fill:#1e293b;">Base 模型（高熵、覆盖广）</text>
+
+  <line x1="248" y1="367" x2="270" y2="367" stroke="#d97706" stroke-width="2.4"/>
+  <text x="276" y="371" class="sub" style="fill:#1e293b;">标准 RLVR（分布锐化）</text>
+
+  <line x1="58" y1="393" x2="80" y2="393" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="6,3.5"/>
+  <text x="86" y="397" class="sub" style="fill:#0f766e; font-weight:600;">理想目标：打破零奖励墙，真正扩张能力边界（示意曲线）</text>
+
+  <!-- Divider -->
+  <line x1="442" y1="22" x2="442" y2="410" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- Right panel: Four pathways -->
+  <text x="701" y="28" text-anchor="middle" class="title">2. 无人类专家数据时，突破能力边界的四条核心路线</text>
+  <text x="701" y="46" text-anchor="middle" class="sub">分别针对“熵坍缩 / 零奖励墙 / 封闭世界 / 静态权重上限”四类瓶颈</text>
+
+  <!-- Card 1 -->
+  <rect x="464" y="62" width="474" height="74" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="464" y="62" width="5" height="74" rx="2" fill="#1d5fa7"/>
+  <text x="480" y="82" class="card-title">① 技能组合与长程反坍缩 RL</text>
+  <text x="926" y="82" text-anchor="end" class="tag" fill="#1d5fa7">破解：熵坍缩</text>
+  <text x="480" y="102" class="card-desc">将原子技能 f、g 组合成深层未见任务；配合长程 KL 重置与 Pass@k 目标保探索。</text>
+  <text x="480" y="122" class="sub">代表：From f(x), g(x) to f(g(x)) · ProRL · Pass@k Training</text>
+
+  <!-- Card 2 -->
+  <rect x="464" y="148" width="474" height="74" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="464" y="148" width="5" height="74" rx="2" fill="#0f766e"/>
+  <text x="480" y="168" class="card-title">② 无数据自博弈与自动课程（Self-Play）</text>
+  <text x="926" y="168" text-anchor="end" class="tag" fill="#0f766e">破解：零奖励墙</text>
+  <text x="480" y="188" class="card-desc">不硬撞 pass@k = 0 的难题，由出题者在能力边缘动态生成课程梯子。</text>
+  <text x="480" y="208" class="sub">代表：Absolute Zero (AZR) · R-Zero</text>
+
+  <!-- Card 3 -->
+  <rect x="464" y="234" width="474" height="74" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="464" y="234" width="5" height="74" rx="2" fill="#d97706"/>
+  <text x="480" y="254" class="card-title">③ 多轮环境交互与“事后诸葛亮”自我蒸馏</text>
+  <text x="926" y="254" text-anchor="end" class="tag" fill="#b45309">破解：封闭世界与稀疏信号</text>
+  <text x="480" y="274" class="card-desc">从编译器与单测获取权重外新信息，把“看报错后的自己”蒸馏回无提示策略。</text>
+  <text x="480" y="294" class="sub">代表：SDPO · SD-Zero · Multi-Turn Agentic RL</text>
+
+  <!-- Card 4 -->
+  <rect x="464" y="320" width="474" height="90" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2"/>
+  <rect x="464" y="320" width="5" height="90" rx="2" fill="#0d9488"/>
+  <text x="480" y="340" class="card-title">④ 生成-验证不对称 + 进化搜索 + 测试时 RL</text>
+  <text x="926" y="340" text-anchor="end" class="tag" fill="#0f766e">破解：人类能力上限</text>
+  <text x="480" y="360" class="card-desc">不指望静态权重一次憋出答案；只要解能客观验证或量化评分，就用测试时进化、</text>
+  <text x="480" y="377" class="card-desc">树搜索与在线权重更新冲击超人解，再通过飞轮反哺回模型（Era of Experience）。</text>
+  <text x="480" y="398" class="sub" style="fill:#0f766e;">代表：AlphaEvolve · TTT-Discover · AlphaProof · DeepSeekMath-V2</text>
+</svg>
