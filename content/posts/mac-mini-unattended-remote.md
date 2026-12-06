@@ -41,6 +41,9 @@ tags = ['macOS', 'Networking', 'Remote Access']
 | 向日葵 / ToDesk / UU远程 | 画面和通道都管 | 双方都主动连厂商的服务器，由服务器牵线或中转 |
 | Chrome 远程桌面 | 画面和通道都管 | 同上，但服务器是 Google 的 |
 
+![苹果屏幕共享、Tailscale 加屏幕共享、向日葵/ToDesk/UU远程三种连法的对比](/blog/figures/mac-mini-unattended-remote/01-remote-connection-paths.svg)
+*图 1. 三种连法的区别。上：苹果屏幕共享要从外面直接连进 Mac mini，被校园网的客户端隔离挡住；中：Tailscale 让两台机器都主动向外连，建立加密隧道，能直连就直连，不行就走中继服务器，屏幕共享再走这条隧道；下：向日葵、ToDesk、UU远程让两台机器都主动连到厂商的服务器，由服务器接通。Chrome 远程桌面也是这种连法，只是服务器是 Google 的。本文绘制。*
+
 一条经验：**主动向外的连接很少被拦，从外面连进来的连接经常被拦。** 所以“双方都往外连”的工具在各种网络里都更稳。
 
 回国的问题在于：
