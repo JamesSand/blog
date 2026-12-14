@@ -1,0 +1,425 @@
+<div class="fp4w-root" id="fp4w-root">
+  <style>
+    .fp4w-root {
+      margin: 1.25rem 0 1.5rem;
+      padding: 14px 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 13px;
+      line-height: 1.55;
+      box-shadow: 0 1px 3px rgba(15, 35, 60, 0.05);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    }
+    .fp4w-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .fp4w-tab {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .fp4w-tab:hover { border-color: #1d5fa7; color: #1d5fa7; }
+    .fp4w-tab.active {
+      background: #1d5fa7;
+      border-color: #1d5fa7;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .fp4w-panel { display: none; }
+    .fp4w-panel.active { display: block; }
+    .fp4w-grid2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 700px) {
+      .fp4w-grid2 { grid-template-columns: 1fr; }
+    }
+    .fp4w-card {
+      padding: 11px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .fp4w-card-title {
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .fp4w-muted { color: #64748b; font-size: 12px; }
+    .fp4w-strip {
+      display: grid;
+      gap: 4px;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      margin: 6px 0;
+    }
+    .fp4w-strip-12 { grid-template-columns: repeat(12, 1fr); }
+    .fp4w-strip-8 { grid-template-columns: repeat(8, 1fr); }
+    .fp4w-box {
+      padding: 6px 4px;
+      border-radius: 5px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #64748b;
+    }
+    .fp4w-box-green {
+      background: #ecfdf5;
+      border-color: #0f766e;
+      color: #0f766e;
+      font-weight: 700;
+    }
+    .fp4w-box-blue {
+      background: #eff6ff;
+      border-color: #1d5fa7;
+      color: #1d5fa7;
+      font-weight: 600;
+    }
+    .fp4w-box-amber {
+      background: #fffbeb;
+      border-color: #d97706;
+      color: #b45309;
+      font-weight: 600;
+    }
+    .fp4w-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 7px;
+    }
+    @media (max-width: 640px) {
+      .fp4w-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+    .fp4w-row-win1 { background: #ecfdf5; border-color: #6ee7b7; }
+    .fp4w-row-win2 { background: #fef2f2; border-color: #fca5a5; }
+    .fp4w-bar-wrap {
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin-top: 3px;
+    }
+    .fp4w-bar { height: 100%; border-radius: 999px; }
+    .fp4w-bar-lbl {
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+    .fp4w-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .fp4w-subbtns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fp4w-subbtn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .fp4w-subbtn.active {
+      background: #eff6ff;
+      border-color: #1d5fa7;
+      color: #1d5fa7;
+      font-weight: 700;
+    }
+    .fp4w-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #475569;
+    }
+    .fp4w-diff-item {
+      padding: 7px 9px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 6px;
+      font-size: 12.2px;
+    }
+  </style>
+
+  <div class="fp4w-tabs" role="tablist">
+    <button type="button" class="fp4w-tab active" data-tab="geom">① 为什么 FP4 随机舍入赢高斯</button>
+    <button type="button" class="fp4w-tab" data-tab="arms">② 5 组排除法战绩</button>
+    <button type="button" class="fp4w-tab" data-tab="curve">③ 120 步折线互动看</button>
+    <button type="button" class="fp4w-tab" data-tab="qerl">④ 退火修复 &amp; vs QeRL</button>
+  </div>
+
+  <!-- TAB 1: GEOMETRY -->
+  <div class="fp4w-panel active" data-panel="geom">
+    <div class="fp4w-grid2">
+      <div class="fp4w-card">
+        <div class="fp4w-card-title">同一个权重 w 扰动后去哪了？（相同总范数 0.1325）</div>
+        <svg viewBox="0 0 320 158" style="width:100%;height:auto;display:block">
+          <text x="4" y="14" fill="#b91c1c" font-size="11.5" font-weight="700">连续高斯（无界长尾 → 截断翻倍）</text>
+          <line x1="16" y1="62" x2="304" y2="62" stroke="#cbd5e1" stroke-width="1.5"/>
+          <path d="M 18 62 Q 48 61 72 52 L 72 62 Z" fill="#dc2626" fill-opacity="0.22"/>
+          <path d="M 248 52 Q 272 61 302 62 L 248 62 Z" fill="#dc2626" fill-opacity="0.22"/>
+          <path d="M 18 62 C 65 62, 100 22, 160 22 C 220 22, 255 62, 302 62" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+          <line x1="62" y1="26" x2="62" y2="68" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3,2"/>
+          <text x="34" y="79" fill="#b91c1c" font-size="11">0 (反号!)</text>
+          <circle cx="160" cy="62" r="4" fill="#0f172a"/>
+          <text x="155" y="79" fill="#475569" font-size="11.5">w</text>
+          <text x="234" y="45" fill="#b91c1c" font-size="11">大跳变!</text>
+
+          <text x="4" y="103" fill="#0f766e" font-size="11.5" font-weight="700">FP4-E2M1 随机舍入（有界 + 保号 + 无偏）</text>
+          <line x1="16" y1="134" x2="304" y2="134" stroke="#cbd5e1" stroke-width="1.5"/>
+          <rect x="130" y="114" width="60" height="20" rx="4" fill="#0f766e" fill-opacity="0.16" stroke="#0f766e" stroke-width="1.5"/>
+          <line x1="62" y1="128" x2="62" y2="140" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="130" y1="124" x2="130" y2="144" stroke="#0f766e" stroke-width="2.5"/>
+          <line x1="190" y1="124" x2="190" y2="144" stroke="#0f766e" stroke-width="2.5"/>
+          <line x1="258" y1="128" x2="258" y2="140" stroke="#64748b" stroke-width="1.5"/>
+          <circle cx="160" cy="134" r="4.5" fill="#0f172a"/>
+          <text x="58" y="155" fill="#64748b" font-size="11.5">0</text>
+          <text x="116" y="155" fill="#0f766e" font-size="11.5" font-weight="700">q_lo</text>
+          <text x="178" y="155" fill="#0f766e" font-size="11.5" font-weight="700">q_hi</text>
+          <text x="206" y="128" fill="#0f766e" font-size="11.5">绝不出格</text>
+        </svg>
+      </div>
+
+      <div class="fp4w-card">
+        <div class="fp4w-card-title">加在哪几层 + 怎么组队（为什么稳如泰山）</div>
+        <div class="fp4w-muted">24 层 Transformer MLP 分布：</div>
+        <div class="fp4w-strip fp4w-strip-12">
+          <div class="fp4w-box" style="grid-column:span 2">0–3<br/>干净</div>
+          <div class="fp4w-box fp4w-box-green" style="grid-column:span 6">4–15 层 (中早层)<br/>FP4-SR 探索区</div>
+          <div class="fp4w-box" style="grid-column:span 4">16–23<br/>护输出</div>
+        </div>
+        <div class="fp4w-muted">1.5B 探针实测：护住首尾层让乱码率降 <strong>9×</strong>，截断压到最低 <strong>27.2%</strong>。</div>
+        <div style="margin-top:10px;padding-top:8px;border-top:1px solid #e2e8f0">
+          <div class="fp4w-muted">每题 8 条 Rollout（C3PO 干净锚定混采）：</div>
+          <div class="fp4w-strip fp4w-strip-8">
+            <div class="fp4w-box fp4w-box-blue" style="grid-column:span 2">2 干净</div>
+            <div class="fp4w-box fp4w-box-green" style="grid-column:span 3">3 条 FP4 #1</div>
+            <div class="fp4w-box fp4w-box-amber" style="grid-column:span 3">3 条 FP4 #2</div>
+          </div>
+          <div class="fp4w-muted">2 条干净轨迹锚住奖励基准 → 死组率 <strong>42% → 29%</strong>，TIS 稳在 <strong>0.98–1.00</strong>。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: 5-ARM ELIMINATION -->
+  <div class="fp4w-panel" data-panel="arms">
+    <div class="fp4w-muted" style="margin-bottom:8px">Step 120 终局干净权重实测（前人基线在上 → 连续高斯消融 → 本文两套 FP4-SR 方案）：</div>
+    <div class="fp4w-row">
+      <div><strong>GRPO</strong> <span class="fp4w-muted">[Shao 2024]</span><div class="fp4w-muted">后期暴跌 -13pp，OOD 卡死</div></div>
+      <div><div class="fp4w-bar-lbl"><span>GSM8K p@16</span><span>80.0%</span></div><div class="fp4w-bar-wrap"><div class="fp4w-bar" style="width:66%;background:#64748b"></div></div></div>
+      <div><div class="fp4w-bar-lbl"><span>OOD p@16</span><span>66.0%</span></div><div class="fp4w-bar-wrap"><div class="fp4w-bar" style="width:60%;background:#64748b"></div></div></div>
+    </div>
+    <div class="fp4w-row">
+      <div><strong>PSN-GRPO</strong> <span class="fp4w-muted">[Bai 2026]</span><div style="color:#b91c1c;font-size:12px">全层加噪打烂前后层（死组 41%）</div></div>
+      <div><div class="fp4w-bar-lbl"><span>GSM8K p@16</span><span>79.0%</span></div><div class="fp4w-bar-wrap"><div class="fp4w-bar" style="width:61%;background:#d97706"></div></div></div>
+      <div><div class="fp4w-bar-lbl"><span>OOD p@16</span><span>65.0%</span></div><div class="fp4w-bar-wrap"><div class="fp4w-bar" style="width:53%;background:#d97706"></div></div></div>
+    </div>
+    <div class="fp4w-row">
+      <div><strong>Mid-Rel-Gauss + C3PO</strong> <span class="fp4w-muted">(等范数消融)</span><div class="fp4w-muted">同层段同范数，高斯长尾拖垮 OOD</div></div>
+      <div><div class="fp4w-bar-lbl"><span>GSM8K p@16</span><span>83.0%</span></div><div class="fp4w-bar-wrap"><div class="fp4w-bar" style="width:81%;background:#2563eb"></div></div></div>
+      <div><div class="fp4w-bar-lbl"><span>OOD p@16</span><span>64.0%</span></div><div class="fp4w-bar-wrap"><div class="fp4w-bar" style="width:47%;background:#2563eb"></div></div></div>
+    </div>
+    <div class="fp4w-row fp4w-row-win1">
+      <div><strong>Mid-FP4-SR + C3PO (Const)</strong><div style="color:#0f766e;font-weight:600;font-size:12px">OOD 冠军 +7pp / 难题破冰双第一</div></div>
+      <div><div class="fp4w-bar-lbl"><span>GSM8K p@16</span><strong>84.0%</strong></div><div class="fp4w-bar-wrap"><div class="fp4w-bar" style="width:88%;background:#0f766e"></div></div></div>
+      <div><div class="fp4w-bar-lbl" style="color:#0f766e"><span>OOD p@16</span><strong>71.0% (#1)</strong></div><div class="fp4w-bar-wrap"><div class="fp4w-bar" style="width:100%;background:#0f766e"></div></div></div>
+    </div>
+    <div class="fp4w-row fp4w-row-win2" style="margin-bottom:0">
+      <div><strong>Mid-FP4-SR + C3PO + ExpAnneal</strong><div style="color:#991b1b;font-weight:600;font-size:12px">域内冠军 +6pp &amp; p@1 修回 +7.6pp</div></div>
+      <div><div class="fp4w-bar-lbl" style="color:#991b1b"><span>GSM8K p@16</span><strong>86.0% (#1)</strong></div><div class="fp4w-bar-wrap"><div class="fp4w-bar" style="width:100%;background:#991b1b"></div></div></div>
+      <div><div class="fp4w-bar-lbl" style="color:#991b1b"><span>OOD p@16</span><strong>69.0% (#2)</strong></div><div class="fp4w-bar-wrap"><div class="fp4w-bar" style="width:86%;background:#991b1b"></div></div></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: INTERACTIVE CURVES -->
+  <div class="fp4w-panel" data-panel="curve">
+    <div class="fp4w-subbar">
+      <div class="fp4w-subbtns">
+        <button type="button" class="fp4w-subbtn active" data-metric="gsm_p16">GSM8K pass@16</button>
+        <button type="button" class="fp4w-subbtn" data-metric="ood_p16">OOD MATH-500 pass@16</button>
+        <button type="button" class="fp4w-subbtn" data-metric="gsm_p1">GSM8K pass@1 (看退火修复)</button>
+      </div>
+      <span id="fp4w-badge" style="font-weight:700;color:#991b1b;font-size:12.5px"></span>
+    </div>
+    <div class="fp4w-card" style="padding:8px">
+      <svg id="fp4w-svg" viewBox="0 0 600 225" style="width:100%;height:auto;display:block"></svg>
+    </div>
+    <div class="fp4w-legend">
+      <span><i style="display:inline-block;width:12px;height:2px;background:#64748b;vertical-align:middle;margin-right:4px"></i>GRPO [Shao 2024]</span>
+      <span><i style="display:inline-block;width:12px;height:2px;background:#d97706;vertical-align:middle;margin-right:4px"></i>PSN-GRPO [Bai 2026]</span>
+      <span><i style="display:inline-block;width:12px;height:2px;background:#2563eb;vertical-align:middle;margin-right:4px"></i>Mid-Rel-Gauss (消融)</span>
+      <span><i style="display:inline-block;width:12px;height:3px;background:#0f766e;vertical-align:middle;margin-right:4px"></i>FP4-SR Const</span>
+      <span><i style="display:inline-block;width:12px;height:3px;background:#991b1b;vertical-align:middle;margin-right:4px"></i>FP4-SR ExpAnneal</span>
+    </div>
+  </div>
+
+  <!-- TAB 4: ANNEAL & VS QERL -->
+  <div class="fp4w-panel" data-panel="qerl">
+    <div class="fp4w-grid2">
+      <div class="fp4w-card">
+        <div class="fp4w-card-title">末期指数退火（Step 72 → 120）干了什么？</div>
+        <svg viewBox="0 0 280 96" style="width:100%;height:auto;display:block;margin-bottom:6px">
+          <line x1="26" y1="78" x2="266" y2="78" stroke="#cbd5e1" stroke-width="1.2"/>
+          <line x1="26" y1="14" x2="26" y2="78" stroke="#cbd5e1" stroke-width="1.2"/>
+          <line x1="168" y1="14" x2="168" y2="78" stroke="#991b1b" stroke-dasharray="3,2" stroke-width="1.2"/>
+          <path d="M 26 22 L 168 22 C 190 48, 222 66, 260 72" fill="none" stroke="#991b1b" stroke-width="2.6"/>
+          <text x="58" y="16" fill="#1e293b" font-size="11">前60%: α=1.0 满额探索</text>
+          <text x="174" y="42" fill="#991b1b" font-size="11" font-weight="700">指数退火 1→0.1</text>
+          <text x="18" y="92" fill="#64748b" font-size="11">0</text>
+          <text x="155" y="92" fill="#991b1b" font-size="11">s72</text>
+          <text x="245" y="92" fill="#64748b" font-size="11">s120</text>
+        </svg>
+        <div style="font-size:12.2px;color:#334155">
+          <div>• 长度稳守 <strong>259 tok</strong>（消除末期 170 长度坍缩）</div>
+          <div>• GSM8K p@1 <strong style="color:#0f766e">43.6% → 51.25% (+7.62pp, P=0.998)</strong></div>
+          <div>• GSM8K p@16 冲到全 5 组第一 <strong style="color:#991b1b">86.0%</strong>（单调攀升）</div>
+          <div>• 后期 TIS 收敛至 <strong>0.998</strong>（0% 样本被丢弃）</div>
+        </div>
+      </div>
+
+      <div class="fp4w-card">
+        <div class="fp4w-card-title">与 QeRL (Huang et al., 2025) 一眼分清</div>
+        <div class="fp4w-diff-item">
+          <div class="fp4w-muted"><strong>1. 随机探索噪声来源</strong></div>
+          <div>• QeRL：静态 4-bit + 往 RMSNorm 塞<strong style="color:#b45309">高斯噪声</strong></div>
+          <div>• 本文：直接用<strong style="color:#0f766e">无偏 FP4 随机舍入</strong>（赢等范数高斯 +7pp）</div>
+        </div>
+        <div class="fp4w-diff-item">
+          <div class="fp4w-muted"><strong>2. 训练框架与层段</strong></div>
+          <div>• QeRL：冻结 4-bit + LoRA，全层加噪（主打省显存）</div>
+          <div>• 本文：全参数 + <strong style="color:#0f766e">中早层 4–15 + C3PO + 精确 TIS</strong></div>
+        </div>
+        <div class="fp4w-diff-item" style="margin-bottom:0">
+          <div class="fp4w-muted"><strong>3. 核心目标</strong></div>
+          <div>• QeRL：追平 16-bit 的 <strong>pass@1</strong> 收敛速度</div>
+          <div>• 本文：专攻后期 <strong style="color:#991b1b">pass@k 坍缩与 OOD 难题破冰</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    var root = document.getElementById('fp4w-root');
+    if (!root) return;
+    var SERIES = {
+      gsm_p16: {
+        ymin: 68, ymax: 96,
+        badge: 'GRPO 后期暴跌 -13pp；ExpAnneal 单调登顶 86.0%',
+        lines: [
+          { name: 'GRPO', vals: [70.0, 93.0, 85.0, 80.0], color: '#64748b', dash: '5,4', w: 2, dy: 2 },
+          { name: 'PSN-GRPO', vals: [70.0, 80.0, 83.0, 79.0], color: '#d97706', dash: '4,2,1,2', w: 2, dy: 14 },
+          { name: 'Rel-Gauss', vals: [70.0, 84.0, 85.0, 83.0], color: '#2563eb', dash: '2,3', w: 2, dy: 8 },
+          { name: 'FP4 Const', vals: [70.0, 86.0, 85.0, 84.0], color: '#0f766e', dash: '', w: 2.6, dy: -2 },
+          { name: 'ExpAnneal', vals: [70.0, 83.0, 85.0, 86.0], color: '#991b1b', dash: '', w: 3.2, dy: -8 }
+        ]
+      },
+      ood_p16: {
+        ymin: 54, ymax: 74,
+        badge: '两套 FP4-SR 包揽 OOD 前二（71% & 69%），全赢三基线',
+        lines: [
+          { name: 'GRPO', vals: [56.0, 68.0, 65.0, 66.0], color: '#64748b', dash: '5,4', w: 2, dy: -2 },
+          { name: 'PSN-GRPO', vals: [56.0, 62.0, 60.0, 65.0], color: '#d97706', dash: '4,2,1,2', w: 2, dy: 4 },
+          { name: 'Rel-Gauss', vals: [56.0, 60.0, 61.0, 64.0], color: '#2563eb', dash: '2,3', w: 2, dy: 11 },
+          { name: 'FP4 Const', vals: [56.0, 67.0, 64.0, 71.0], color: '#0f766e', dash: '', w: 3.0, dy: -4 },
+          { name: 'ExpAnneal', vals: [56.0, 62.0, 65.0, 69.0], color: '#991b1b', dash: '', w: 3.0, dy: 0 }
+        ]
+      },
+      gsm_p1: {
+        ymin: 20, ymax: 60,
+        badge: 'ExpAnneal 修好 Const 的 p@1 回落（+7.62pp, P=0.998）',
+        lines: [
+          { name: 'GRPO', vals: [23.69, 50.50, 52.81, 56.25], color: '#64748b', dash: '5,4', w: 2, dy: -4 },
+          { name: 'PSN-GRPO', vals: [23.69, 49.06, 51.38, 50.62], color: '#d97706', dash: '4,2,1,2', w: 2, dy: 14 },
+          { name: 'Rel-Gauss', vals: [23.69, 44.50, 47.44, 50.75], color: '#2563eb', dash: '2,3', w: 2, dy: 2 },
+          { name: 'FP4 Const', vals: [23.69, 51.75, 51.62, 43.62], color: '#0f766e', dash: '', w: 2.4, dy: 4 },
+          { name: 'ExpAnneal', vals: [23.69, 50.25, 52.94, 51.25], color: '#991b1b', dash: '', w: 3.2, dy: -10 }
+        ]
+      }
+    };
+    var currentMetric = 'gsm_p16';
+    function renderCurve(key) {
+      currentMetric = key;
+      var cfg = SERIES[key];
+      var badge = document.getElementById('fp4w-badge');
+      var svg = document.getElementById('fp4w-svg');
+      if (!badge || !svg) return;
+      badge.textContent = cfg.badge;
+      var padL = 44, padR = 116, padT = 16, padB = 28, W = 600, H = 225;
+      var plotW = W - padL - padR, plotH = H - padT - padB;
+      var steps = [0, 40, 80, 120];
+      function sx(s) { return padL + (s / 120) * plotW; }
+      function sy(v) { return padT + (1 - (v - cfg.ymin) / (cfg.ymax - cfg.ymin)) * plotH; }
+      var html = '';
+      for (var i = 0; i <= 4; i++) {
+        var v = cfg.ymin + (cfg.ymax - cfg.ymin) * (i / 4);
+        var y = sy(v);
+        html += '<line x1="'+padL+'" y1="'+y+'" x2="'+(W-padR)+'" y2="'+y+'" stroke="#cbd5e1" stroke-dasharray="3,3"/>';
+        html += '<text x="'+(padL-6)+'" y="'+(y+4)+'" text-anchor="end" fill="#64748b" font-size="11.5">'+v.toFixed(0)+'%</text>';
+      }
+      steps.forEach(function(s) {
+        var x = sx(s);
+        html += '<line x1="'+x+'" y1="'+padT+'" x2="'+x+'" y2="'+(H-padB)+'" stroke="#e2e8f0"/>';
+        html += '<text x="'+x+'" y="'+(H-8)+'" text-anchor="middle" fill="#64748b" font-size="11.5">s'+s+'</text>';
+      });
+      cfg.lines.forEach(function(ln) {
+        var pts = ln.vals.map(function(v, idx) { return sx(steps[idx]).toFixed(1)+','+sy(v).toFixed(1); }).join(' ');
+        html += '<polyline points="'+pts+'" fill="none" stroke="'+ln.color+'" stroke-width="'+ln.w+'"'+(ln.dash ? ' stroke-dasharray="'+ln.dash+'"' : '')+'/>';
+        ln.vals.forEach(function(v, idx) {
+          html += '<circle cx="'+sx(steps[idx]).toFixed(1)+'" cy="'+sy(v).toFixed(1)+'" r="'+(ln.w > 2.5 ? 4.2 : 3.2)+'" fill="'+ln.color+'"/>';
+        });
+        var lastY = sy(ln.vals[3]) + ln.dy;
+        var lbl = ln.name + ' ' + ln.vals[3].toFixed(key === 'gsm_p1' ? 1 : 0) + '%';
+        html += '<text x="'+(sx(120)+7)+'" y="'+lastY.toFixed(1)+'" fill="'+ln.color+'" font-size="11.5" font-weight="'+(ln.w > 2.5 ? 700 : 500)+'">'+lbl+'</text>';
+      });
+      svg.innerHTML = html;
+    }
+    root.querySelectorAll('.fp4w-tab').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var id = btn.getAttribute('data-tab');
+        root.querySelectorAll('.fp4w-tab').forEach(function(b) { b.classList.remove('active'); });
+        root.querySelectorAll('.fp4w-panel').forEach(function(p) { p.classList.remove('active'); });
+        btn.classList.add('active');
+        var target = root.querySelector('[data-panel="'+id+'"]');
+        if (target) target.classList.add('active');
+        if (id === 'curve') renderCurve(currentMetric);
+      });
+    });
+    root.querySelectorAll('.fp4w-subbtn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        root.querySelectorAll('.fp4w-subbtn').forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        renderCurve(btn.getAttribute('data-metric'));
+      });
+    });
+    renderCurve('gsm_p16');
+  })();
+  </script>
+</div>

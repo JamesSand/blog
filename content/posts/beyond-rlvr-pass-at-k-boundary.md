@@ -2,7 +2,7 @@
 date = '2026-12-05T20:15:00-06:00'
 draft = false
 title = '如果 RLVR 不能提升 pass@k，AI 怎么学会“人类也做不出”的新能力？'
-summary = '从清华 NeurIPS 2025 论文对 RLVR 的 pass@k 拷问出发，拆解当 SFT 受限于人类专家数据上限、标准 RLVR 又难以突破底座能力边界时，学术界与工业界正在推进的五条破局路线，以及它们共同依赖的前提与尚未攻克的硬骨头。'
+summary = '从清华 NeurIPS 2025 论文对 RLVR 的 pass@k 拷问出发，拆解五条破局路线，并附上 2026 年 12 月最新两阶段实证跟进：如何用中早层 FP4-E2M1 无偏随机舍入 + C3PO 混合分组与末期指数退火，在全参数 RLVR 中打破后期 pass@16 坍缩与 OOD 天花板。'
 tags = ['RL', 'LLM', 'Reasoning']
 math = true
 +++
@@ -182,6 +182,55 @@ $$
 
 ---
 
+## 8. 2026-12 实证跟进：把低比特随机舍入误差变成结构化参数空间探索
+
+*2026-12-14 补充 · 写完上面这篇综述后，我接着做了一轮从零样本几何探针到长程全参数 RLVR 的实证实验，试图在“不依赖外部教师数据、不堆测试时搜索算力”的前提下，正面验证一个反直觉想法：**与其把低比特量化的舍入误差当作有害噪声去消除，不如把微缩放 FP4-E2M1（$G=16$）无偏随机舍入直接变成 RLVR 的参数空间探索器**。*
+
+点下面卡片上方的 4 个标签，可以交互看完核心几何直觉、5 组排除法结果、120 步演化折线以及与 QeRL（Huang et al., 2025）的区别：
+
+{{< fp4-rlvr-explorer >}}
+
+### 一句话核心发现
+
+在 `Qwen2.5-0.5B-Instruct` 的 **5 臂 × 120 步全参数 GRPO** 长程对照（每组 15,360 条 rollout，共 76,800 条；GSM8K 训练，干净权重评测 GSM8K Dev 与未见过的 OOD MATH-500 Level 1–3）中，我们通过严格的排除法把“谁在起作用”彻底拆清：
+
+1. **标准 GRPO 清晰复现后期 `pass@16` 坍缩**：策略熵塌缩到 $0.077$ 后，GSM8K $\text{pass@1}$ 虽涨到 $56.25\%$，但 **$\text{pass@16}$ 从 Step 40 的 $93.0\%$ 暴跌 $-13.0\text{ pp}$ 至 $80.0\%$**，`Base=0` 难题破冰从 $24/30$ 腰斩至 $13/30$，OOD $\text{pass@16}$ 卡死在 $66.0\%$。
+2. **全层各向同性 PSN-GRPO（Bai et al., 2026）反而更差**：哪怕噪声标准差对齐（$\sigma=0.0025$），对前后关键层的无差别加噪把训练期全错死组推高到 $40.8\%$，后期 TIS 权重漂移至 $0.755$，终局 GSM8K（$79\%$）和 OOD（$65\%$）均落后于标准 GRPO。
+3. **中早层（4–15 层）+ C3PO 干净锚定混采稳住训练，但连续高斯长尾仍卡住 OOD**：每组用 `2 条干净 + 2×3 条独立扰动` 轨迹并做精确 TIS / Seq-MIS 纠偏（借鉴 Venkatkrishna et al., 2026），立刻把零优势死组率从 $42\%$ 压低到 $27\%\text{–}33\%$、全程 $\text{TIS} \ge 0.975$；但若用等相对范数（$\text{rel\_frob} = 0.1325$）的连续相对高斯噪声，无界长尾仍会让训练截断翻倍（$7.0\%$ vs $3.3\%$），OOD $\text{pass@16}$ 仅 $64.0\%$。
+4. **锁死完全相同的层段、C3PO 与噪声范数，只换成 FP4-E2M1 无偏随机舍入**：因为每个权重严格落在相邻两个 E2M1 格点之间（**严格有界、永不跨零反号、逐块幅值自适应、零均值无偏**），训练流畅度与干净基线持平（`boxed=96.4%`, `trunc=3.3%`），且在 **OOD MATH-500 $\text{pass@16}$ 冲到 $\underline{\mathbf{71.0\%}}$**（超等范数连续高斯 $+7.0\text{ pp}$、OOD `Base=0` 难题破冰 $+15.9\text{ pp}$，$P=0.958$）。
+5. **加上 QeRL 风格的末期凸插值指数退火（Step 73–120）**：恒定满额 FP4 扰动在最后 5 步（Step 116–120）出现响应长度压缩（$224 \to 170$ tokens），拉低了域内 $\text{pass@1}$；在后 40% 步数引入保持无偏/有界/保号的凸插值指数退火 $W'(t) = W + \alpha(t)(Q_{\text{SR}}(W) - W)$（$\alpha: 1.0 \to 0.10$）配余弦学习率衰减后，**GSM8K $\text{pass@1}$ 显著修回 $+7.62\text{ pp}$**（$43.62\% \to 51.25\%$，$P=0.998$），**GSM8K $\text{pass@8}$（$79.76\%$）与 $\text{pass@16}$（$86.0\%$，单调上升 $83 \to 85 \to 86\%$）双双拿下全 5 组第一**，同时 OOD $\text{pass@16}$ 保持 $69.0\%$ 全面领先所有基线。
+
+![阶段二 5-Arm 120 步全参数 RLVR 评测演化折线图](/blog/figures/beyond-rlvr-pass-at-k-boundary/02-fp4-rlvr-eval-curves.png)
+*图 2. 阶段二 5 臂 120 步全参数 RLVR 干净权重评测演化（GSM8K Dev 100 题 × 16 采样 + OOD MATH-500 L1–3 100 题 × 16 采样）。上排可见标准 GRPO 的后期 $\text{pass@16}$ 塌陷与 `ExpAnneal` 的单调登顶及 $\text{pass@1}$ 修复；下排可见两套 FP4-SR 方案包揽 OOD $\text{pass@16}$ 前二。本文绘制。*
+
+![阶段二 5-Arm 120 步训练动力学折线图](/blog/figures/beyond-rlvr-pass-at-k-boundary/03-fp4-rlvr-training-dynamics.png)
+*图 3. 阶段二 120 步训练期动力学（7 步滑动平均 + 原始轨迹）。中早层 C3PO 将零优势死组率压低 $10\text{–}15\text{ pp}$ 且保持 $\text{TIS} \approx 0.98\text{–}1.00$；Step 72 启动指数退火后，`ExpAnneal` 的 TIS 平滑收敛至 $1.000$，响应长度稳守 $260\text{–}270$ tokens，彻底消除恒定臂在 Step 116–120 的长度坍缩。本文绘制。*
+
+### Step 120 终局核心对比速览
+
+> 前 2 行为前人基线（标注出处），后 3 行为本文等范数消融与两套 FP4-SR 方案；下划线加粗标出每列最优。
+
+| 方法（Step 120 干净权重评测） | GSM8K `p@1` ↑ | GSM8K `p@8` ↑ | GSM8K `p@16` ↑ | GSM8K `B0` 破冰 ↑ | OOD `p@16` ↑ | OOD `B0` 破冰 ↑ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GRPO [Shao et al., 2024] | $\underline{\mathbf{56.25\%}}$ | 77.22% | 80.0% | 13/30 (43.3%) | 66.0% | 14/44 (31.8%) |
+| PSN-GRPO [Bai et al., 2026] | 50.62% | 74.18% | 79.0% | 14/30 (46.7%) | 65.0% | 14/44 (31.8%) |
+| Mid-Rel-Gauss + C3PO（等范数消融） | 50.75% | 77.50% | 83.0% | 14/30 (46.7%) | 64.0% | 11/44 (25.0%) |
+| **Mid-FP4-SR + C3PO (Const)** | 43.62% | 76.41% | 84.0% | $\underline{\mathbf{18/30}}$ ($\underline{\mathbf{60.0\%}}$) | $\underline{\mathbf{71.0\%}}$ | $\underline{\mathbf{18/44}}$ ($\underline{\mathbf{40.9\%}}$) |
+| **Mid-FP4-SR + C3PO + ExpAnneal** | 51.25% | $\underline{\mathbf{79.76\%}}$ | $\underline{\mathbf{86.0\%}}$ | 17/30 (56.7%) | 69.0% | 15/44 (34.1%) |
+
+{{< details "展开补充：1.5B 零样本几何探针与 Step 120 配对 Bootstrap 显著性细节" >}}
+1. **前期 1.5B 零样本几何探针（`Qwen2.5-Math-1.5B`，AIME24 30 题 + AMC23 20 题，8 臂 × 32 采样 = 12,800 rollouts）**：
+   - 在等范数下，FP4-E2M1 无偏随机舍入（自然 $\sigma_{\text{eff}} = 0.00532$）相对全层各向同性 PSN（$\sigma = 0.005$）在 $\text{pass@32}$ 上高出 **$+10.0\text{ pp}$**（$44.0\%$ vs $34.0\%$，10,000 次配对 bootstrap 95% CI `[0.0, +20.0]`，$P = 0.967$），并同时压过高温动作探索（$T=1.3$ 的 $\text{pass@1}=4.81\%, \text{pass@32}=42.0\%$）。
+   - 在高压（$\sigma = 0.009$）消融中，仅扰动中早层 `layers 4–15` 把循环乱码率压低 $9\times$（$0.2\%$ vs $1.8\%$）、截断率压至全实验最低（$27.2\%$）；而精确保谱旋转（奇异值漂移仅 $3.29\times 10^{-5}$）截断率反升至 $44.2\%$，说明保住末层残差流方向对齐比单纯锁奇异值更关键。
+2. **阶段二 Step 120 关键配对 Bootstrap（10,000 次重采样）**：
+   - `ExpAnneal` vs `Const FP4-SR`（GSM8K `p@1`）：$+7.62\text{ pp}$，95% CI `[+2.31, +13.12]`，$P = 0.9976$；
+   - `ExpAnneal` vs `PSN-GRPO`（GSM8K `p@8` / `p@16`）：$+5.59\text{ pp}$（95% CI `[+0.01, +11.49]`，$P = 0.9753$，双侧 $p \lt 0.05$）/ $+7.00\text{ pp}$（95% CI `[+0.00, +15.00]`，$P = 0.9583$）；
+   - `Const FP4-SR` vs `Mid-Rel-Gauss`（OOD `p@16` / `Base=0`）：$+7.00\text{ pp}$（$P = 0.9483$）/ $+15.91\text{ pp}$（95% CI `[+0.00, +31.82]`，$P = 0.9583$）；
+   - **坦诚边界**：阶段二评测样本为单种子 $N = 100$ 题，二值 $\text{pass@16}$ 的 95% 置信区间宽度约 $\pm 7\text{–}8\text{ pp}$，下一步仍需在全量 MATH-500 / GSM8K test 与更大模型（1.5B / 7B）上做多种子验证。
+{{< /details >}}
+
+---
+
 ## 参考资料
 
 - Yang Yue, Zhiqi Chen, Rui Lu, Andrew Zhao, Zhaokai Wang, Shiji Song, Gao Huang (2025), *Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?*, NeurIPS 2025 ([Proceedings PDF](https://proceedings.neurips.cc/paper_files/paper/2025/file/537d5aa768c2d534016a4d06f87bc8fb-Paper-Conference.pdf) · [arXiv:2504.13837](https://arxiv.org/abs/2504.13837))
@@ -196,3 +245,8 @@ $$
 - Mert Yuksekgonul, Daniel Koceja, Xinhao Li, Federico Bianchi, Jed McCaleb, Xiaolong Wang, Jan Kautz, Yejin Choi, James Zou, Carlos Guestrin, Yu Sun (2026), *Learning to Discover at Test Time* (TTT-Discover) ([arXiv:2601.16175](https://arxiv.org/abs/2601.16175))
 - DeepSeek-AI (2025), *DeepSeekMath-V2: Towards Self-Verifiable Mathematical Reasoning* ([arXiv:2511.22570](https://arxiv.org/abs/2511.22570))
 - David Silver & Richard S. Sutton (2025), *Welcome to the Era of Experience* ([PDF](https://storage.googleapis.com/deepmind-media/Era-of-Experience%20/The%20Era%20of%20Experience%20Paper.pdf))
+- Zhihong Shao et al. (2024), *DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models* (GRPO) ([arXiv:2402.03300](https://arxiv.org/abs/2402.03300))
+- Matthias Plappert et al. (2018), *Parameter Space Noise for Exploration*, ICLR 2018 ([arXiv:1706.01905](https://arxiv.org/abs/1706.01905))
+- Wei Huang, Yi-Rou Ge, Shuai Yang, et al. (2025), *QeRL: Beyond Efficiency -- Quantization-enhanced Reinforcement Learning for LLMs* ([arXiv:2510.11696](https://arxiv.org/abs/2510.11696))
+- Bizhe Bai, Xinyue Wang, Peng Ye, Tao Chen (2026), *Learning to Explore with Parameter-Space Noise: A Deep Dive into Parameter-Space Noise for Reinforcement Learning with Verifiable Rewards* (PSN-RLVR) ([arXiv:2602.02555](https://arxiv.org/abs/2602.02555))
+- Vatsal Venkatkrishna, Nico Carlsen Daheim, Iryna Gurevych (2026), *Parameter Exploration for RLVR via Variational Learning* (3PO / C3PO) ([arXiv:2608.09805](https://arxiv.org/abs/2608.09805))
