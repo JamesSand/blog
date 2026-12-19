@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 636" width="760" height="636" role="img" aria-labelledby="t d">
+  <title id="t">Claude Code 通过 9333 端口控制 Chrome 的流程</title>
+  <desc id="d">你在终端里对 Claude Code 说话；Claude Code 用 Bash 跑 curl 或 Node 脚本；命令发到本机 127.0.0.1:9333，HTTP 的 /json 接口管理标签页，WebSocket 发送 Chrome DevTools Protocol 指令；Chrome 在后台标签页里带着已登录的 cookie 访问网站；结果沿原路打印回终端，Claude 读到后回答。</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; text-anchor: middle; }
+      .th { font-size: 16px; font-weight: 600; fill: #1e293b; }
+      .tm { font-size: 14px; font-weight: 600; fill: #1e293b; }
+      .ts { font-size: 12.5px; fill: #475569; }
+      .tl { font-size: 12px; fill: #475569; text-anchor: start; }
+      .to { fill: #ea580c; font-weight: 600; }
+      .box { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; }
+      .ln { stroke: #475569; stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+  <rect width="760" height="636" fill="#ffffff"/>
+  <rect class="box" x="60" y="20" width="440" height="60" rx="10"/>
+  <rect class="box" x="60" y="120" width="440" height="60" rx="10"/>
+  <rect class="box" x="60" y="220" width="440" height="60" rx="10"/>
+  <rect x="56" y="320" width="448" height="96" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/>
+  <rect class="box" x="70" y="350" width="200" height="56" rx="8" style="fill:#fff"/>
+  <rect class="box" x="290" y="350" width="200" height="56" rx="8" style="fill:#fff"/>
+  <rect class="box" x="60" y="456" width="440" height="60" rx="10"/>
+  <rect class="box" x="60" y="556" width="440" height="60" rx="10" stroke-dasharray="4 4"/>
+  <line class="ln" x1="280" y1="80" x2="280" y2="118" marker-end="url(#ar)"/>
+  <line class="ln" x1="280" y1="180" x2="280" y2="218" marker-end="url(#ar)"/>
+  <line class="ln" x1="170" y1="280" x2="170" y2="348" marker-end="url(#ar)"/>
+  <line class="ln" x1="390" y1="280" x2="390" y2="348" marker-end="url(#ar)"/>
+  <line x1="170" y1="406" x2="170" y2="454" stroke="#ea580c" stroke-width="2" marker-end="url(#ao)"/>
+  <line x1="390" y1="406" x2="390" y2="454" stroke="#ea580c" stroke-width="2" marker-end="url(#ao)"/>
+  <line class="ln" x1="280" y1="516" x2="280" y2="554" marker-end="url(#ar)"/>
+  <polyline class="ln" points="500,486 610,486 610,150 502,150" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+  <text class="th" x="280" y="46">你</text>
+  <text class="ts" x="280" y="67">在终端里说：“帮我看下 Gmail 有没有新邮件”</text>
+  <text class="th" x="280" y="146">Claude Code（命令行）</text>
+  <text class="ts" x="280" y="167">读 CLAUDE.md 里的浏览器规则，决定怎么做</text>
+  <text class="th" x="280" y="246">Bash 工具跑命令</text>
+  <text class="ts" x="280" y="267">curl · node bgtab.mjs · eval-target.mjs · agent-browser</text>
+  <text class="to" x="280" y="340" font-size="13.5">127.0.0.1:9333 调试端口（只在本机）</text>
+  <text class="tm" x="170" y="374">HTTP /json/*</text>
+  <text class="ts" x="170" y="394" font-size="12">列出 · 新开 · 关闭标签页</text>
+  <text class="tm" x="390" y="374">WebSocket CDP</text>
+  <text class="ts" x="390" y="394" font-size="12">跑 JS · 打字 · 点击 · 截图</text>
+  <text class="th" x="280" y="482">Chrome（开着调试端口）</text>
+  <text class="ts" x="280" y="503">在后台标签页里执行，不抢你正在看的页面</text>
+  <text class="th" x="280" y="582">网站：Gmail、Outlook、OpenReview…</text>
+  <text class="ts" x="280" y="603">用的是这个 Chrome 里已登录的 cookie</text>
+  <text class="tl" x="292" y="104">一句话需求</text>
+  <text class="tl" x="292" y="204">调用 Bash</text>
+  <text class="tl" x="178" y="304">查/开/关标签页</text>
+  <text class="tl" x="398" y="304">发具体指令</text>
+  <text class="to" x="280" y="436" font-size="12">CDP 协议</text>
+  <text class="tl" x="292" y="540">像真人一样访问</text>
+  <text class="tl" x="622" y="270" font-weight="600" fill="#1e293b">结果原路返回</text>
+  <text class="tl" x="622" y="292">JSON / 页面文字</text>
+  <text class="tl" x="622" y="312">截图（base64）</text>
+  <text class="tl" x="622" y="334">→ 打印到终端</text>
+  <text class="tl" x="622" y="354">→ Claude 读到后</text>
+  <text class="tl" x="622" y="374">  回答你</text>
+</svg>
